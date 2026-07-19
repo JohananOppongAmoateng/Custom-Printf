@@ -1,0 +1,87 @@
+.TH _PRINTF 3 "July 2026" "ALX" "Linux Programmer's Manual"
+.SH NAME
+_printf \- formatted output conversion
+.SH SYNOPSIS
+.nf
+.B #include "main.h"
+.PP
+.BI "int _printf(const char *" format ", ...);"
+.fi
+.SH DESCRIPTION
+The
+.B _printf
+function writes output to standard output under the control of a format string
+that specifies how subsequent arguments are converted for output.
+.PP
+Ordinary characters in
+.I format
+are copied unchanged. A conversion specification begins with
+.B %
+and ends with a conversion specifier.
+.SH RETURN VALUE
+Returns the number of characters printed, excluding the null byte used to end
+output to strings. Returns
+.B -1
+on error (for example, a
+.B NULL
+format string or a trailing lone
+.BR % ).
+.SH CONVERSION SPECIFIERS
+.TP
+.B c
+Print a character.
+.TP
+.B s
+Print a string. A
+.B NULL
+argument is printed as
+.BR (null) .
+.TP
+.B %
+Print a literal
+.B %
+character.
+.TP
+.BR d ", " i
+Print a signed decimal integer.
+.TP
+.B b
+Print an unsigned integer in binary.
+.TP
+.B u
+Print an unsigned decimal integer.
+.TP
+.B o
+Print an unsigned octal integer.
+.TP
+.BR x ", " X
+Print an unsigned hexadecimal integer (lowercase or uppercase).
+.TP
+.B p
+Print a pointer address. A
+.B NULL
+pointer is printed as
+.BR (nil) .
+.TP
+.B S
+Print a string; non-printable characters are shown as
+.BR \\xHH .
+.TP
+.B r
+Print a string in reverse.
+.TP
+.B R
+Print a string encoded with ROT13.
+.SH EXAMPLE
+.nf
+#include "main.h"
+
+int main(void)
+{
+	_printf("Hello, %s! Number: %d\\n", "ALX", 42);
+	return (0);
+}
+.fi
+.SH SEE ALSO
+.BR printf (3),
+.BR write (2)
